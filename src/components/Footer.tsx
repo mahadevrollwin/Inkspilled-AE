@@ -127,12 +127,14 @@ function FooterContact() {
         >
           {INKSPILLED_CONTACT.phoneMobile}
         </p>
-        <p
-          dir="ltr"
-          className="w-fit font-body text-[13px] leading-relaxed text-white/90"
-        >
-          {INKSPILLED_CONTACT.phoneOffice}
-        </p>
+        {INKSPILLED_CONTACT.phoneOffice !== INKSPILLED_CONTACT.phoneMobile ? (
+          <p
+            dir="ltr"
+            className="w-fit font-body text-[13px] leading-relaxed text-white/90"
+          >
+            {INKSPILLED_CONTACT.phoneOffice}
+          </p>
+        ) : null}
       </address>
     </div>
   );
