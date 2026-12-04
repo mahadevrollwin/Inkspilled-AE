@@ -104,8 +104,8 @@ async function seedSingletons() {
     _type: "siteSettings",
     siteTitle: "Inkspilled, Creative Branding Agency in Dubai",
     contactEmail: "hello@inkspilled.ae",
-    phoneMobile: "+971 58 579 9959",
-    phoneOffice: "04 578 4920",
+    phoneMobile: "+971 56 680 4998",
+    phoneOffice: "+971 56 680 4998",
     address: "B-803, Prime Business Center, JVC, Dubai, United Arab Emirates",
     location: "Dubai, United Arab Emirates",
     budgetOptions: [

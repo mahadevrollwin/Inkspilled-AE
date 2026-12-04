@@ -1,7 +1,7 @@
 export const INKSPILLED_CONTACT = {
   address: "B-803, Prime Business Center, JVC, Dubai, United Arab Emirates",
-  phoneMobile: "+971 58 579 9959",
-  phoneOffice: "04 578 4920",
+  phoneMobile: "+971 56 680 4998",
+  phoneOffice: "+971 56 680 4998",
   location: "Dubai, United Arab Emirates",
   email: "hello@inkspilled.ae",
   consultationCta: "Book A Free Consultation Today via the Let's Talk section on our website",

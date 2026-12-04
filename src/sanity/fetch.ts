@@ -136,7 +136,7 @@ const DEFAULT_CONTACT_PAGE: ContactPageContentData = {
         "B-803, Prime Business Center",
         "JVC, Dubai, United Arab Emirates",
       ],
-      phone: "+971 58 579 9959",
+      phone: "+971 56 680 4998",
       mapHref: "https://maps.google.com/?q=Prime+Business+Center+JVC+Dubai",
     },
     {

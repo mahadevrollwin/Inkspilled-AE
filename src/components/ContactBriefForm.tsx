@@ -214,7 +214,7 @@ export default function ContactBriefForm({
               value={form.phone}
               onChange={(event) => updateField("phone", event.target.value)}
               className={FIELD_CLASS}
-              placeholder="58 579 9959"
+              placeholder="56 680 4998"
             />
           </div>
         </div>

@@ -192,7 +192,7 @@ export default function ContactForm() {
               value={form.mobile}
               onChange={(event) => updateField("mobile", event.target.value)}
               className={FIELD_CLASS}
-              placeholder="58 579 9959"
+              placeholder="56 680 4998"
             />
           </div>
         </div>

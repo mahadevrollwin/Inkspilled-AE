@@ -21,7 +21,7 @@ export const PRIVACY_POLICY: LegalPageData = {
     {
       heading: "Who we are",
       paragraphs: [
-        "Inkspilled is a creative branding and digital marketing agency based at B-803, Prime Business Center, JVC, Dubai, United Arab Emirates. For privacy questions, email hello@inkspilled.ae or call +971 58 579 9959.",
+        "Inkspilled is a creative branding and digital marketing agency based at B-803, Prime Business Center, JVC, Dubai, United Arab Emirates. For privacy questions, email hello@inkspilled.ae or call +971 56 680 4998.",
       ],
     },
     {
