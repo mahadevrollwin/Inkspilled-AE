@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/data/blogs";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { BLOG_BODY_AR } from "@/i18n/blog-posts-ar";
 
 const ARABIC_SCRIPT = /[\u0600-\u06FF]/;
 
@@ -86,6 +87,12 @@ const LISTING_COPY_AR: Record<
       "تتغير طريقة بحث الناس عن الشركات عبر الإنترنت. فبدلًا من التنقل بين نتائج Google المتعددة، أصبح العملاء يطرحون أسئلة على منصات الذكاء الاصطناعي.",
     date: "18 ديسمبر 2026",
   },
+  "why-dubai-businesses-should-invest-in-professional-brand-films": {
+    title: "لماذا ينبغي للشركات في دبي الاستثمار في أفلام العلامة التجارية الاحترافية؟",
+    excerpt:
+      "تُعد دبي واحدة من أكثر الوجهات التجارية تنافسية في العالم، ويساعد فيلم العلامة التجارية الاحترافي الشركات على التعبير عن هويتها وبناء الثقة والتميّز في السوق.",
+    date: "21 ديسمبر 2026",
+  },
 };
 
 function hasArabic(value: string) {
@@ -123,6 +130,20 @@ export function localizeBlogListingPost(
         ? post.author
         : t.blog.authorStudio,
   };
+}
+
+/** Listing copy plus the Arabic article body when Sanity has none yet. */
+export function localizeBlogDetailPost(post: BlogPost, locale: Locale): BlogPost {
+  if (locale !== "ar") return post;
+
+  const localized = localizeBlogListingPost(post, locale);
+  const bodyAr = BLOG_BODY_AR[post.slug];
+  const contentHasArabic = post.content.some((block) =>
+    hasArabic(typeof block === "string" ? block : block.text),
+  );
+
+  if (!bodyAr || contentHasArabic) return localized;
+  return { ...localized, content: bodyAr };
 }
 
 export function localizeBlogListingPosts(posts: BlogPost[], locale: Locale) {

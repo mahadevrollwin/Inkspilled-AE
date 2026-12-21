@@ -1,5 +1,8 @@
 import { defaultLocale, type Locale } from "@/i18n/config";
-import { localizeBlogListingPosts } from "@/i18n/blog-listing";
+import {
+  localizeBlogDetailPost,
+  localizeBlogListingPosts,
+} from "@/i18n/blog-listing";
 import {
   localizeServicePage,
   localizeServicePages,
@@ -393,7 +396,9 @@ export async function getBlogBySlug(
 ): Promise<BlogPost | undefined> {
   if (!sanityConfigured) {
     const post = getStaticBlogBySlug(slug);
-    return post ? sanitizeBlogPost(post) : undefined;
+    return post
+      ? localizeBlogDetailPost(sanitizeBlogPost(post), locale)
+      : undefined;
   }
 
   try {
@@ -405,7 +410,7 @@ export async function getBlogBySlug(
       const post = getStaticBlogBySlug(slug);
       return post ? sanitizeBlogPost(post) : undefined;
     }
-    return mapSanityBlogPost(doc, locale);
+    return localizeBlogDetailPost(mapSanityBlogPost(doc, locale), locale);
   } catch (error) {
     console.error(`Failed to fetch blog post "${slug}" from Sanity`, error);
     const post = getStaticBlogBySlug(slug);
