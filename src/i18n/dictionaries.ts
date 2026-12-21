@@ -772,6 +772,7 @@ export const ar: Dictionary = {
       "Web Design": "تصميم المواقع",
       "Social Media": "التواصل الاجتماعي",
       Film: "الأفلام",
+      "Brand Film": "أفلام العلامة التجارية",
       "AI & CGI": "الذكاء الاصطناعي والرسوم الحاسوبية",
       "Digital Marketing": "التسويق الرقمي",
       Motion: "الموشن",
