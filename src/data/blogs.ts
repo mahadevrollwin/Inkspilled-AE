@@ -1,7 +1,11 @@
 export type BlogHeadingLevel = 2 | 3 | 4;
 
+export type BlogTextLink = { text: string; href: string };
+
 export type BlogContentBlock = {
   text: string;
+  /** Linked phrases inside `text`, in reading order. */
+  links?: BlogTextLink[];
   heading?: boolean;
   /** Sanity heading style when heading is true. Defaults to 2 in the renderer. */
   headingLevel?: BlogHeadingLevel;
@@ -148,6 +152,10 @@ export function sanitizeBlogPost(post: BlogPost): BlogPost {
         text: sanitizePublicCopy(item.text),
         headingLevel: item.headingLevel,
         list: item.list,
+        links: item.links?.map((link) => ({
+          ...link,
+          text: sanitizePublicCopy(link.text),
+        })),
         alt: item.alt ? sanitizePublicCopy(item.alt) : item.alt,
         caption: item.caption ? sanitizePublicCopy(item.caption) : item.caption,
       };
@@ -183,6 +191,7 @@ export function toBlogContentBlocks(
       heading,
       headingLevel: heading ? headingLevel || 2 : undefined,
       list,
+      links: typeof item !== "string" ? item.links : undefined,
     };
   });
 }
