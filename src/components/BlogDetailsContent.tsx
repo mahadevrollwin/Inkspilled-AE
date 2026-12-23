@@ -124,6 +124,37 @@ function RelatedCard({ post, delay = 0 }: { post: BlogPost; delay?: number }) {
   );
 }
 
+function LinkedText({ block }: { block: BlogContentBlock }) {
+  const nodes: ReactNode[] = [];
+  let rest = block.text;
+
+  (block.links || []).forEach((link, index) => {
+    const at = rest.indexOf(link.text);
+    if (at === -1) return;
+    const isExternal = /^https?:/i.test(link.href);
+
+    nodes.push(
+      rest.slice(0, at),
+      <LocaleLink
+        key={`${link.href}-${index}`}
+        href={link.href}
+        className="font-semibold text-ink-blue underline underline-offset-4 transition-opacity hover:opacity-75"
+        {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {link.text}
+      </LocaleLink>,
+    );
+    rest = rest.slice(at + link.text.length);
+  });
+
+  return (
+    <>
+      {nodes}
+      {rest}
+    </>
+  );
+}
+
 function HeadingBlock({ block }: { block: BlogContentBlock }) {
   const level = block.headingLevel || 2;
   const className = HEADING_CLASS[level];
@@ -165,7 +196,11 @@ function ContentBlockView({ block }: { block: BlogContentBlock }) {
     return <HeadingBlock block={block} />;
   }
 
-  return <p className={BODY_TEXT_CLASS}>{block.text}</p>;
+  return (
+    <p className={BODY_TEXT_CLASS}>
+      <LinkedText block={block} />
+    </p>
+  );
 }
 
 function ArticleBlocks({ blocks }: { blocks: BlogContentBlock[] }) {
@@ -191,7 +226,7 @@ function ArticleBlocks({ blocks }: { blocks: BlogContentBlock[] }) {
         >
           {items.map((item, itemIndex) => (
             <li key={`li-${index}-${itemIndex}`} className="ps-1">
-              {item.text}
+              <LinkedText block={item} />
             </li>
           ))}
         </ListTag>,
