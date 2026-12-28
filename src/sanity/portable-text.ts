@@ -11,7 +11,7 @@ export type PortableTextBlock = {
   listItem?: "bullet" | "number";
   level?: number;
   children?: PortableTextSpan[];
-  markDefs?: unknown[];
+  markDefs?: { _type: string; _key?: string; href?: string }[];
   asset?: { _ref?: string };
   alt?: string;
   caption?: string;

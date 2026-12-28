@@ -6,6 +6,7 @@ import {
   type BlogContentBlock,
   type BlogDetailBlock,
   type BlogPost,
+  type BlogTextLink,
 } from "@/data/blogs";
 import { SERVICES, type ServicePageData } from "@/data/services";
 import { resolveImageUrl } from "./image";
@@ -25,6 +26,22 @@ const HEADING_STYLE_LEVEL: Record<string, BlogContentBlock["headingLevel"]> = {
   h3: 3,
   h4: 4,
 };
+
+const SITE_ORIGIN = /^https?:\/\/(?:www\.)?inkspilled\.ae(?=\/|$)/i;
+const SAFE_HREF = /^(?:https?:\/\/|mailto:|tel:|\/|#)/i;
+
+/** Linked phrases of a block; links to this site become relative paths. */
+function portableTextLinks(block: PortableTextBlock): BlogTextLink[] {
+  return (block.children || []).flatMap((child) => {
+    const link = block.markDefs?.find(
+      (def) => def._type === "link" && def._key && child.marks?.includes(def._key),
+    );
+    const text = child.text?.trim();
+    const href = link?.href?.trim();
+    if (!text || !href || !SAFE_HREF.test(href)) return [];
+    return [{ text, href: href.replace(SITE_ORIGIN, "") || "/" }];
+  });
+}
 
 function portableTextToBlocks(
   blocks: PortableTextBlock[] | undefined,
@@ -57,13 +74,16 @@ function portableTextToBlocks(
 
     if (!text) return [];
 
+    const linked = portableTextLinks(block);
+    const links = linked.length ? linked : undefined;
+
     const list =
       block.listItem === "bullet" || block.listItem === "number"
         ? block.listItem
         : undefined;
 
     if (list) {
-      return [{ text, list }];
+      return [{ text, list, links }];
     }
 
     const headingLevel = HEADING_STYLE_LEVEL[block.style || ""];
@@ -72,6 +92,7 @@ function portableTextToBlocks(
     return [
       {
         text,
+        links,
         heading,
         headingLevel: heading ? headingLevel || 2 : undefined,
       },
