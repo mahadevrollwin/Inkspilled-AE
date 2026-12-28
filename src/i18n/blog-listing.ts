@@ -99,6 +99,11 @@ const LISTING_COPY_AR: Record<
       "يساعد السيو المحلي الشركات على تحسين ظهورها في عمليات البحث على Google المرتبطة بالمواقع الجغرافية، وكذلك على خرائط Google. فهو يربط الأنشطة التجارية بالأشخاص الذين يبحثون بنشاط عن منتجات أو خدمات في المناطق المحيطة بهم.",
     date: "23 ديسمبر 2026",
   },
+  "in-house-marketing-vs-digital-marketing-agency-in-dubai-which-is-better": {
+    title: "التسويق الداخلي أم وكالة التسويق الرقمي في دبي: أيهما أفضل؟",
+    excerpt: "",
+    date: "28 ديسمبر 2026",
+  },
 };
 
 function hasArabic(value: string) {
