@@ -33,6 +33,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/inkspilled-apple-touch-icon.png",
   },
+  verification: {
+    google: "tBSjMbV7VR-fxGSiMFvV89vc9AllP_HfG3JwnpErpds",
+  },
 };
 
 export function generateStaticParams() {
